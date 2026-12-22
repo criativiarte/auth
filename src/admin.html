@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CMS central | Criativiarte</title>
+  </head>
+  <body>
+    <script nonce="__NONCE__">
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script nonce="__NONCE__" src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script nonce="__NONCE__">
+      window.CMS.init({
+        config: {
+          load_config_file: false,
+          app_title: 'CMS central | Criativiarte',
+          backend: {
+            name: 'github',
+            repo: 'criativiarte/cms-central',
+            branch: 'main',
+            auth_type: 'additions',
+            base_url: location.origin,
+            commit_messages: {
+              create: 'chore(cms): cria {{path}}',
+              update: 'chore(cms): atualiza {{path}}',
+              delete: 'chore(cms): remove {{path}}',
+              uploadMedia: 'chore(cms): adiciona mídia {{path}}',
+              deleteMedia: 'chore(cms): remove mídia {{path}}',
+            },
+          },
+          media_folder: 'media',
+          collections: [
+            {
+              name: 'sites',
+              label: 'Sites',
+              label_singular: 'Site',
+              icon: 'language',
+              description: 'Cadastro interno dos sites. Para conectar um site ao login, saia da conta e use Usar Segredo de Administrador > Gerenciar Outros Sites.',
+              folder: 'sites',
+              format: 'json',
+              create: true,
+              identifier_field: 'name',
+              slug: '{{site_id}}',
+              summary: '{{name}}',
+              editor: { preview: false },
+              fields: [
+                { name: 'name', label: 'Nome' },
+                {
+                  name: 'site_id',
+                  label: 'ID no Additions',
+                  hint: 'O mesmo ID usado em Gerenciar Outros Sites, que aparece no final da base_url.',
+                  pattern: ['^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$', 'Use até 32 letras minúsculas, números e hífens.'],
+                },
+                {
+                  name: 'repo',
+                  label: 'Repositório',
+                  hint: 'Exemplo: criativiarte/cliente-x',
+                  pattern: ['^[^\\s/]+/[^\\s/]+$', 'Informe no formato organização/repositório.'],
+                },
+                {
+                  name: 'url',
+                  label: 'Endereço do site',
+                  required: false,
+                  pattern: ['^(?:https?://[^\\s]+)?$', 'Informe uma URL completa.'],
+                },
+                {
+                  name: 'notes',
+                  label: 'Observações',
+                  widget: 'text',
+                  required: false,
+                  hint: 'Não guarde senhas nem tokens aqui.',
+                },
+              ],
+            },
+          ],
+        },
+      });
+    </script>
+  </body>
+</html>

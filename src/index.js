@@ -1,8 +1,8 @@
 // The Worker’s entry point. The service comes from the `@sveltia/cms-additions` package; this
-// repository only adds the page that manages the sites, at `/painel`
+// repository only adds the agency’s own CMS, at `/admin/`
 import additions from '@sveltia/cms-additions/cloudflare';
 
-import { isPanelPath, servePanel } from './panel.js';
+import { isAdminPath, serveAdmin } from './admin.js';
 
 export { AdditionsDurableObject } from '@sveltia/cms-additions/cloudflare';
 
@@ -14,8 +14,8 @@ export default {
    * @returns {Response | Promise<Response>} Response.
    */
   fetch(request, env, ctx) {
-    return isPanelPath(new URL(request.url).pathname)
-      ? servePanel(request)
+    return isAdminPath(new URL(request.url).pathname)
+      ? serveAdmin(request)
       : additions.fetch(request, env, ctx);
   },
 };

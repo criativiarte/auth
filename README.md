@@ -10,10 +10,12 @@ Dependabot opens a pull request when a new version is released. Merge it, and Wo
 
 Don’t change `wrangler.jsonc` unless the release notes ask you to. There are two exceptions. One is `name`, before the first deploy, when you deploy more than one copy to the same Cloudflare account: two Workers with the same name are one Worker. The other is the `send_email` binding for [signing in with a link sent by email](https://github.com/sveltia/sveltia-cms-additions/blob/main/docs/setup.md#signing-in-with-a-link-sent-by-email). To serve several sites, you can also use [tenants](https://github.com/sveltia/sveltia-cms-additions/blob/main/docs/setup.md#several-sites-on-one-worker) in a single Worker.
 
-## Painel de sites
+## CMS central
 
-Este repositório acrescenta ao pacote oficial uma página em `/painel`, que lista, adiciona e exclui os sites atendidos pelo Worker. Entre com o `ADMIN_SECRET`. Ele fica só na memória da página e não é salvo no navegador.
+Este repositório acrescenta ao pacote oficial um Sveltia CMS próprio em `/admin/`. Ele usa o site padrão do Additions, na raiz do Worker, e salva o conteúdo em `criativiarte/cms-central`.
 
-O primeiro admin, o GitHub App, os usuários e os domínios continuam sendo configurados no `/admin` de cada site.
+- Para adicionar ou excluir os sites atendidos pelo Worker, saia da conta e use **Usar Segredo de Administrador > Gerenciar Outros Sites**.
+- A coleção **Sites** é só um cadastro interno. Ela não cria nem altera sites no Worker.
+- Usuários, domínios e GitHub App de cada site são configurados no `/admin` do próprio site.
 
-O código está em `src/panel.js` e `src/panel.html`, e usa a API `/v1/tenants` do pacote. Ao atualizar o `@sveltia/cms-additions`, confira se o painel ainda lista os sites.
+O código está em `src/admin.js` e `src/admin.html`, que também contém a configuração do CMS.
