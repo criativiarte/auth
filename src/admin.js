@@ -1,11 +1,15 @@
 import html from './admin.html';
+import { LOGO_SVG } from './logo.js';
+
+const LOGO_PATH = '/admin/logo.svg';
 
 /**
- * Verifica se o caminho é o do CMS central.
+ * Verifica se o caminho é o do CMS central ou o da logo dele.
  * @param {string} pathname Caminho da requisição.
  * @returns {boolean} Resultado.
  */
-export const isAdminPath = (pathname) => pathname === '/admin' || pathname === '/admin/';
+export const isAdminPath = (pathname) =>
+  ['/admin', '/admin/', LOGO_PATH].includes(pathname);
 
 /**
  * Entrega a página do CMS central, que usa o site padrão do Additions, na raiz deste Worker.
@@ -18,6 +22,12 @@ export const serveAdmin = (request) => {
   }
 
   const url = new URL(request.url);
+
+  if (url.pathname === LOGO_PATH) {
+    return new Response(request.method === 'HEAD' ? null : LOGO_SVG, {
+      headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' },
+    });
+  }
 
   // Um endereço só: o login volta para a página em que o admin salvou as configurações
   if (url.pathname === '/admin') {

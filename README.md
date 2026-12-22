@@ -15,7 +15,7 @@ Don’t change `wrangler.jsonc` unless the release notes ask you to. There are t
 Este repositório acrescenta ao pacote oficial um Sveltia CMS próprio em `/admin/`. Ele usa o site padrão do Additions, na raiz do Worker, e salva o conteúdo na pasta `cms/` de `criativiarte/.github-private`.
 
 - Para adicionar ou excluir os sites atendidos pelo Worker, saia da conta e use **Usar Segredo de Administrador > Gerenciar Outros Sites**.
-- A coleção **Sites** é só um cadastro interno. Ela não cria nem altera sites no Worker.
+- O CMS tem só o item **Anotações**, um campo de texto livre, porque o Sveltia exige ao menos um conteúdo configurado.
 - Usuários, domínios e GitHub App de cada site são configurados no `/admin` do próprio site.
 
 O código está em `src/admin.js` e `src/admin.html`, que também contém a configuração do CMS.
