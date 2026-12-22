@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CMS central | Criativiarte</title>
+    <link rel="icon" type="image/png" href="/admin/logo.png" />
+    <title>Central | Criativiarte</title>
   </head>
   <body>
     <script nonce="__NONCE__">
@@ -14,7 +15,8 @@
       window.CMS.init({
         config: {
           load_config_file: false,
-          app_title: 'CMS central | Criativiarte',
+          app_title: 'Central | Criativiarte',
+          logo: { src: '/admin/logo.png' },
           backend: {
             name: 'github',
             repo: 'criativiarte/.github-private',
@@ -30,43 +32,18 @@
             },
           },
           media_folder: 'cms/media',
-          collections: [
+          // O Sveltia exige ao menos uma coleção ou um singleton
+          singletons: [
             {
-              name: 'sites',
-              label: 'Sites',
-              label_singular: 'Site',
-              icon: 'language',
-              description: 'Cadastro interno dos sites. Para conectar um site ao login, saia da conta e use Usar Segredo de Administrador > Gerenciar Outros Sites.',
-              folder: 'cms/sites',
-              format: 'json',
-              create: true,
-              identifier_field: 'name',
-              slug: '{{site_id}}',
-              summary: '{{name}}',
+              name: 'notes',
+              label: 'Anotações',
+              icon: 'edit_note',
+              file: 'cms/notes.json',
               editor: { preview: false },
               fields: [
-                { name: 'name', label: 'Nome' },
-                {
-                  name: 'site_id',
-                  label: 'ID no Additions',
-                  hint: 'O mesmo ID usado em Gerenciar Outros Sites, que aparece no final da base_url.',
-                  pattern: ['^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$', 'Use até 32 letras minúsculas, números e hífens.'],
-                },
-                {
-                  name: 'repo',
-                  label: 'Repositório',
-                  hint: 'Exemplo: criativiarte/cliente-x',
-                  pattern: ['^[^\\s/]+/[^\\s/]+$', 'Informe no formato organização/repositório.'],
-                },
-                {
-                  name: 'url',
-                  label: 'Endereço do site',
-                  required: false,
-                  pattern: ['^(?:https?://[^\\s]+)?$', 'Informe uma URL completa.'],
-                },
                 {
                   name: 'notes',
-                  label: 'Observações',
+                  label: 'Anotações da equipe',
                   widget: 'text',
                   required: false,
                   hint: 'Não guarde senhas nem tokens aqui.',
