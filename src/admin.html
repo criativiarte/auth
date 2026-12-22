@@ -17,7 +17,7 @@
           app_title: 'CMS central | Criativiarte',
           backend: {
             name: 'github',
-            repo: 'criativiarte/cms-central',
+            repo: 'criativiarte/.github-private',
             branch: 'main',
             auth_type: 'additions',
             base_url: location.origin,
@@ -29,7 +29,7 @@
               deleteMedia: 'chore(cms): remove mídia {{path}}',
             },
           },
-          media_folder: 'media',
+          media_folder: 'cms/media',
           collections: [
             {
               name: 'sites',
@@ -37,7 +37,7 @@
               label_singular: 'Site',
               icon: 'language',
               description: 'Cadastro interno dos sites. Para conectar um site ao login, saia da conta e use Usar Segredo de Administrador > Gerenciar Outros Sites.',
-              folder: 'sites',
+              folder: 'cms/sites',
               format: 'json',
               create: true,
               identifier_field: 'name',
